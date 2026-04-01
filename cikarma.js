@@ -1,12 +1,12 @@
-const sayi1 = document.getElementById('sayi1');
-const sayi2 = document.getElementById('sayi2');
-const sonuc = document.getElementById('sonuc');
-
 function cikar() {
-    if(parseInt(sayi1.value) < parseInt(sayi2.value))
+    const s1 = Number(sayi1.value);
+    const s2 = Number(sayi2.value);
+
+    if (isNaN(s1) || isNaN(s2)) {
+        alert("Lütfen iki geçerli sayı girin!");
+    } else if (s1 < s2) {
         alert("Birinci sayı ikinci sayıdan küçük olamaz!");
-    else
-    sonuc.innerHTML = Number(sayi1.value) - Number(sayi2.value);
-
+    } else {
+        sonuc.innerHTML = s1 - s2;
+    }
 }
-
