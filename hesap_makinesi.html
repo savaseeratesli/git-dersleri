@@ -1,22 +1,109 @@
-<html>
+<!DOCTYPE html>
+<html lang="tr">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hesap Makinesi Ödevi</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .topla { background-color: #22c55e; }
+        .cikar { background-color: #ef4444; }
+        .carp { background-color: #3b82f6; }
+        .bol { background-color: #f59e0b; }
+
+        #sonuc {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f3f4f6;
+            border-radius: 10px;
+            font-size: 22px;
+            color: #222;
+            min-height: 25px;
+        }
+    </style>
 </head>
 
 <body>
-    <input type="text" id="sayi1" />
-    <input type="text" id="sayi2" />
+    <div class="container">
+        <h1>Hesap Makinesi</h1>
 
-    <button onclick="topla()">Topla</button>
-    <button onclick="cikar()">Çıkar</button>
-    <button onclick="carp()">Çarp</button>
-    <button onclick="bol()">Böl</button>
+        <input type="text" id="sayi1" placeholder="1. sayıyı girin">
+        <input type="text" id="sayi2" placeholder="2. sayıyı girin">
 
-    <h4 id="sonuc"></h4>
+        <div class="buttons">
+            <button class="topla" onclick="topla()">Topla</button>
+            <button class="cikar" onclick="cikar()">Çıkar</button>
+            <button class="carp" onclick="carp()">Çarp</button>
+            <button class="bol" onclick="bol()">Böl</button>
+        </div>
+
+        <h4 id="sonuc">Sonuç burada görünecek</h4>
+    </div>
 
     <script src="toplama.js"></script>
-	<script src="cikarma.js"></script>
-	<script src="carpma.js"></script>
-	<script src="bolme.js"></script>
+    <script src="cikarma.js"></script>
+    <script src="carpma.js"></script>
+    <script src="bolme.js"></script>
 </body>
 </html>
