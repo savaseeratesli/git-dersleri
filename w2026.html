@@ -1,0 +1,124 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Dünya Kupası Tahmin</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0b1d3a;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin: 20px;
+}
+
+.match {
+    background: rgba(255,255,255,0.1);
+    margin: 15px auto;
+    padding: 15px;
+    width: 80%;
+    border-radius: 10px;
+}
+
+.teams {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.team {
+    width: 40%;
+}
+
+img {
+    width: 80px;
+}
+
+input {
+    width: 50px;
+    font-size: 18px;
+    text-align: center;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 18px;
+    background: gold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🏆 Dünya Kupası Tahmin Oyunu</h1>
+
+<div id="matches"></div>
+
+<button onclick="savePredictions()">Tahminleri Kaydet</button>
+
+<script>
+
+const matches = [
+    { team1: "Türkiye", flag1: "https://flagcdn.com/w80/tr.png", team2: "Brezilya", flag2: "https://flagcdn.com/w80/br.png" },
+    { team1: "Almanya", flag1: "https://flagcdn.com/w80/de.png", team2: "Arjantin", flag2: "https://flagcdn.com/w80/ar.png" },
+    { team1: "Fransa", flag1: "https://flagcdn.com/w80/fr.png", team2: "İspanya", flag2: "https://flagcdn.com/w80/es.png" }
+];
+
+function renderMatches() {
+    const container = document.getElementById("matches");
+
+    matches.forEach((match, index) => {
+        const div = document.createElement("div");
+        div.className = "match";
+
+        div.innerHTML = `
+            <div class="teams">
+                <div class="team">
+                    <img src="${match.flag1}">
+                    <p>${match.team1}</p>
+                    <input type="number" id="score1-${index}" min="0">
+                </div>
+
+                <h3>VS</h3>
+
+                <div class="team">
+                    <img src="${match.flag2}">
+                    <p>${match.team2}</p>
+                    <input type="number" id="score2-${index}" min="0">
+                </div>
+            </div>
+        `;
+
+        container.appendChild(div);
+    });
+}
+
+function savePredictions() {
+    let results = "Tahminlerin:\n\n";
+
+    matches.forEach((match, index) => {
+        const s1 = document.getElementById(`score1-${index}`).value;
+        const s2 = document.getElementById(`score2-${index}`).value;
+
+        results += `${match.team1} ${s1} - ${s2} ${match.team2}\n`;
+    });
+
+    alert(results);
+}
+
+renderMatches();
+
+</script>
+
+</body>
+</html>
+```
